@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+%html(lang="en" data-bs-theme="light")
+  %head
+    %meta(charset="utf-8")
+    %meta(name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no")
+    %title= @browser_window_title || Niiwin::NiConfig.get_app_name
+    = csrf_meta_tags
+    = csp_meta_tag
+    -# We include the niiwin/application style so that your custom views look styled out of the gate. Feel free to
+    -# remove this line and apply your custom styles instead.
+    = stylesheet_link_tag "niiwin/application", media: "all", "data-turbo-track": "reload"
+    = stylesheet_link_tag "application", media: "all", "data-turbo-track": "reload"
+    = javascript_include_tag "application", "data-turbo-track": "reload", defer: true
+    = render partial: "shared/favicon_tags"
+  %body.app-body-flex
+    = render partial: "shared/color_palette_scss"
+    = render partial: "layouts/header"
+    .container-fluid.py-4.app-layout-body
+      = render partial: "shared/flash_message"
+      = content_for?(:content) ? yield(:content) : yield
+    = render partial: "layouts/footer"

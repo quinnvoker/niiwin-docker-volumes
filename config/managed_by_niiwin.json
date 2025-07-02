@@ -1,0 +1,1131 @@
+{
+  "app_settings": {
+    "app_name": "Niiwin App",
+    "color_palette": {
+      "card_header_text": "#ffffff",
+      "card_headers": "#343a40",
+      "footer_background": "#cccccc",
+      "footer_text": "#333333",
+      "footer_text_hover": "#ffffff",
+      "navbar_background": "#cccccc",
+      "navbar_text": "#333333",
+      "navbar_text_hover": "#007294"
+    }
+  },
+  "digest": "a1b2c3",
+  "ni_base": {
+    "ni_config_schema_version": "1.0",
+    "ni_locales": [
+      "en"
+    ],
+    "ni_table_attribute_types": {
+      "digest": "a1b2c3",
+      "entries": {
+        "belongs_to": {
+          "provider": "ni_tbl_attr_type_awesome_string"
+        },
+        "belongs_to_polymorphic": {},
+        "belongs_to_single": {},
+        "boolean": {},
+        "color": {},
+        "date": {},
+        "decimal": {},
+        "email": {},
+        "enum": {},
+        "file_attachment_multi": {},
+        "file_attachment_single": {},
+        "float": {},
+        "geo_location": {},
+        "has_many": {},
+        "has_many_polymorphic": {},
+        "has_many_through": {
+          "display_name_override": "HasMany (Through)"
+        },
+        "has_one": {},
+        "has_one_polymorphic": {},
+        "has_one_through": {},
+        "integer": {},
+        "jsonb_array": {},
+        "jsonb_hash": {},
+        "money": {},
+        "password": {},
+        "percentage": {},
+        "string": {},
+        "text_html": {},
+        "text_markdown": {},
+        "text_plain": {},
+        "time": {}
+      }
+    },
+    "ni_table_behaviors": {
+      "closure_tree": {}
+    },
+    "ni_theming": {
+      "layouts": {
+        "form": [
+          "default"
+        ],
+        "index": [
+          "default"
+        ],
+        "show": [
+          "default"
+        ]
+      }
+    },
+    "niiwin_version": "3.2.1"
+  },
+  "ni_plugins": {
+    "digest": "a1b2c3",
+    "entries": {}
+  },
+  "ni_tables": {
+    "digest": "a1b2c3",
+    "entries": {
+      "ns_cms_site": {
+        "digest": "a1b2c3",
+        "display_name_override": "CMS Site",
+        "ni_table_attributes": {
+          "created_at": {
+            "display_name_override": "Created At",
+            "ni_action_ids": [
+              "index",
+              "show"
+            ],
+            "ni_table_attribute_type": "time",
+            "required": true
+          },
+          "data": {
+            "display_name_override": "Data",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "jsonb_hash"
+          },
+          "legacy_site_url": {
+            "display_name_override": "Legacy Site URL",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "legacy_url": {
+            "display_name_override": "Legacy URL",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "name": {
+            "display_name_override": "Name",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "page_body_format": {
+            "display_name_override": "Page Body Format",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "resources": {
+            "dependent": "destroy",
+            "display_name_override": "Resources",
+            "foreign_key": "ns_cms_site_id",
+            "inverse_display_name_override": "Cms Site",
+            "inverse_of": "ns_cms_site",
+            "ni_action_ids": [],
+            "ni_table_attribute_type": "has_many",
+            "related_ni_table_id": "ns_cms_site_resource"
+          },
+          "theme_data_fields": {
+            "display_name_override": "Theme Data Fields",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "jsonb_hash"
+          },
+          "time_zone": {
+            "display_name_override": "Time Zone",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          }
+        }
+      },
+      "ns_cms_site_resource": {
+        "digest": "a1b2c3",
+        "display_name_override": "CMS Site Resource",
+        "ni_table_attributes": {
+          "created_at": {
+            "display_name_override": "Created At",
+            "ni_action_ids": [
+              "index",
+              "show"
+            ],
+            "ni_table_attribute_type": "time",
+            "required": true
+          },
+          "description": {
+            "display_name_override": "Description",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "ns_cms_site": {
+            "display_name_override": "CMS Site",
+            "foreign_key": "ns_cms_site_id",
+            "inverse_display_name_override": "Resources",
+            "inverse_of": "resources",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "belongs_to",
+            "related_ni_table_id": "ns_cms_site"
+          },
+          "resource_id": {
+            "display_name_override": "Resource ID",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "title": {
+            "display_name_override": "Title",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "type": {
+            "display_name_override": "Type",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          }
+        }
+      },
+      "ns_page": {
+        "digest": "a1b2c3",
+        "display_name_override": "Page",
+        "ni_table_attributes": {
+          "created_at": {
+            "display_name_override": "Created At",
+            "ni_action_ids": [
+              "index",
+              "show"
+            ],
+            "ni_table_attribute_type": "time",
+            "required": true
+          },
+          "name": {
+            "display_name_override": "Name",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": true
+          },
+          "ns_page_blocks": {
+            "dependent": "destroy",
+            "display_name_override": "Page Blocks",
+            "foreign_key": "ns_page_id",
+            "inverse_display_name_override": "Page",
+            "inverse_of": "ns_page",
+            "ni_action_ids": [],
+            "ni_table_attribute_type": "has_many",
+            "related_ni_table_id": "ns_page_block",
+            "scope_block": "order(position: :asc)"
+          },
+          "ns_routes": {
+            "dependent": "destroy",
+            "display_name_override": "Routes",
+            "foreign_key": "render_ns_page_id",
+            "inverse_display_name_override": "Render Page",
+            "inverse_of": "render_ns_page",
+            "ni_action_ids": [],
+            "ni_table_attribute_type": "has_many",
+            "related_ni_table_id": "ns_route"
+          },
+          "resources": {
+            "dependent": "destroy",
+            "display_name_override": "Resources",
+            "foreign_key": "ns_page_id",
+            "inverse_display_name_override": "Page",
+            "inverse_of": "ns_page",
+            "ni_action_ids": [],
+            "ni_table_attribute_type": "has_many",
+            "related_ni_table_id": "ns_page_resource"
+          },
+          "theme_config": {
+            "display_name_override": "Theme Config",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "jsonb_hash"
+          }
+        }
+      },
+      "ns_page_block": {
+        "digest": "a1b2c3",
+        "display_name_override": "Page Block",
+        "ni_table_attributes": {
+          "created_at": {
+            "display_name_override": "Created At",
+            "ni_action_ids": [
+              "index",
+              "show"
+            ],
+            "ni_table_attribute_type": "time",
+            "required": true
+          },
+          "data": {
+            "display_name_override": "Data",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "jsonb_hash"
+          },
+          "legacy_ni_page_block_type_id": {
+            "display_name_override": "Legacy Page Block Type ID",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "name": {
+            "display_name_override": "Name",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": true
+          },
+          "ni_page_block_type_class": {
+            "display_name_override": "Page Block Type Class",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "ns_page": {
+            "display_name_override": "Page",
+            "foreign_key": "ns_page_id",
+            "inverse_display_name_override": "Page Blocks",
+            "inverse_of": "ns_page_blocks",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "belongs_to",
+            "related_ni_table_id": "ns_page"
+          },
+          "parent_block_id": {
+            "display_name_override": "Parent Block",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "position": {
+            "display_name_override": "Position",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "integer",
+            "required": false
+          },
+          "resources": {
+            "dependent": "destroy",
+            "display_name_override": "Resources",
+            "foreign_key": "ns_page_block_id",
+            "inverse_display_name_override": "Page Block",
+            "inverse_of": "ns_page_block",
+            "ni_action_ids": [],
+            "ni_table_attribute_type": "has_many",
+            "related_ni_table_id": "ns_page_block_resource"
+          },
+          "slug": {
+            "display_name_override": "Slug",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          }
+        }
+      },
+      "ns_page_block_resource": {
+        "digest": "a1b2c3",
+        "display_name_override": "Page Block Resource",
+        "ni_table_attributes": {
+          "created_at": {
+            "display_name_override": "Created At",
+            "ni_action_ids": [
+              "index",
+              "show"
+            ],
+            "ni_table_attribute_type": "time",
+            "required": true
+          },
+          "description": {
+            "display_name_override": "Description",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "ns_page_block": {
+            "display_name_override": "Page Block",
+            "foreign_key": "ns_page_block_id",
+            "inverse_display_name_override": "Resources",
+            "inverse_of": "resources",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "belongs_to",
+            "related_ni_table_id": "ns_page_block"
+          },
+          "resource_id": {
+            "display_name_override": "Resource ID",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "title": {
+            "display_name_override": "Title",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "type": {
+            "display_name_override": "Type",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          }
+        }
+      },
+      "ns_page_resource": {
+        "digest": "a1b2c3",
+        "display_name_override": "Page Resource",
+        "ni_table_attributes": {
+          "created_at": {
+            "display_name_override": "Created At",
+            "ni_action_ids": [
+              "index",
+              "show"
+            ],
+            "ni_table_attribute_type": "time",
+            "required": true
+          },
+          "description": {
+            "display_name_override": "Description",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "ns_page": {
+            "display_name_override": "Page",
+            "foreign_key": "ns_page_id",
+            "inverse_display_name_override": "Resources",
+            "inverse_of": "resources",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "belongs_to",
+            "related_ni_table_id": "ns_page"
+          },
+          "resource_id": {
+            "display_name_override": "Resource ID",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "title": {
+            "display_name_override": "Title",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "type": {
+            "display_name_override": "Type",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          }
+        }
+      },
+      "ns_permission": {
+        "digest": "a1b2c3",
+        "display_name_override": "Permission",
+        "ni_table_attributes": {
+          "ends_at": {
+            "display_name_override": "Ends At",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "time"
+          },
+          "ni_resource_id": {
+            "display_name_override": "NiResourceId",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": true
+          },
+          "ni_workspace_id": {
+            "display_name_override": "NiWorkspaceId",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string"
+          },
+          "ns_role": {
+            "display_name_override": "Role",
+            "foreign_key": "ns_role_id",
+            "inverse_display_name_override": "Permissions",
+            "inverse_of": "ns_permissions",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "belongs_to",
+            "related_ni_table_id": "ns_role",
+            "required": true
+          },
+          "starts_at": {
+            "display_name_override": "Starts At",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "time"
+          }
+        }
+      },
+      "ns_role": {
+        "display_name_override": "Role",
+        "ni_table_attributes": {
+          "description": {
+            "display_name_override": "Description",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": false
+          },
+          "name": {
+            "display_name_override": "Name",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": true
+          },
+          "ns_permissions": {
+            "dependent": "destroy",
+            "display_name_override": "Permissions",
+            "foreign_key": "ns_role_id",
+            "inverse_display_name_override": "Role",
+            "inverse_of": "ns_role",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "has_many",
+            "related_ni_table_id": "ns_permission"
+          },
+          "ns_role_assignments": {
+            "dependent": "destroy",
+            "display_name_override": "Role Assignments",
+            "foreign_key": "ns_role_id",
+            "inverse_display_name_override": "Role",
+            "inverse_of": "ns_role",
+            "ni_action_ids": [],
+            "ni_table_attribute_type": "has_many",
+            "related_ni_table_id": "ns_role_assignment"
+          },
+          "ns_role_slug": {
+            "display_name_override": "Slug",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": false
+          },
+          "ns_users": {
+            "display_name_override": "Users",
+            "first_ni_table_attribute_id": "ns_role_assignments",
+            "ni_action_ids": [
+              "index",
+              "show"
+            ],
+            "ni_table_attribute_type": "has_many_through",
+            "second_ni_table_attribute_id": "ns_user"
+          }
+        }
+      },
+      "ns_role_assignment": {
+        "digest": "a1b2c3",
+        "display_name_override": "Role Assignment",
+        "ni_table_attributes": {
+          "created_at": {
+            "display_name_override": "Created At",
+            "ni_action_ids": [
+              "index",
+              "show"
+            ],
+            "ni_table_attribute_type": "time",
+            "required": true
+          },
+          "ns_role": {
+            "display_name_override": "Role",
+            "foreign_key": "ns_role_id",
+            "inverse_display_name_override": "Role Assignments",
+            "inverse_of": "ns_role_assignments",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "belongs_to",
+            "related_ni_table_id": "ns_role",
+            "required": true
+          },
+          "ns_user": {
+            "display_name_override": "User",
+            "foreign_key": "ns_user_id",
+            "inverse_display_name_override": "Role Assignments",
+            "inverse_of": "ns_role_assignments",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "belongs_to",
+            "related_ni_table_id": "ns_user",
+            "required": true
+          }
+        }
+      },
+      "ns_route": {
+        "digest": "a1b2c3",
+        "display_name_override": "PageRoute",
+        "ni_table_attributes": {
+          "action": {
+            "display_name_override": "Action",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": true
+          },
+          "created_at": {
+            "display_name_override": "Created At",
+            "ni_action_ids": [
+              "index",
+              "show"
+            ],
+            "ni_table_attribute_type": "time",
+            "required": true
+          },
+          "parent_id": {
+            "display_name_override": "Parent ID (for closure_tree)",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": false
+          },
+          "path": {
+            "display_name_override": "Path",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": false
+          },
+          "position": {
+            "display_name_override": "Position",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "integer",
+            "required": false
+          },
+          "redirect_status": {
+            "display_name_override": "Redirect Status",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": false
+          },
+          "redirect_to_ns_route": {
+            "display_name_override": "Redirect to Route",
+            "foreign_key": "redirect_to_ns_route_id",
+            "inverse_display_name_override": "Redirecting Routes",
+            "inverse_of": "redirecting_ns_routes",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "belongs_to",
+            "related_ni_table_id": "ns_route",
+            "required": false
+          },
+          "redirect_to_url": {
+            "display_name_override": "Redirect to URL",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": false
+          },
+          "redirecting_ns_routes": {
+            "dependent": "restrict_with_exception",
+            "display_name_override": "Redirecting Routes",
+            "foreign_key": "redirect_to_ns_route_id",
+            "inverse_display_name_override": "Redirect to Route",
+            "inverse_of": "redirect_to_ns_route",
+            "ni_action_ids": [],
+            "ni_table_attribute_type": "has_many",
+            "related_ni_table_id": "ns_route"
+          },
+          "render_ns_page": {
+            "display_name_override": "Render Page",
+            "foreign_key": "render_ns_page_id",
+            "inverse_display_name_override": "Routes",
+            "inverse_of": "ns_routes",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "belongs_to",
+            "related_ni_table_id": "ns_page",
+            "required": false
+          },
+          "root_for_ni_workspace_id": {
+            "display_name_override": "Root for Workspace",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": false
+          }
+        }
+      },
+      "ns_user": {
+        "display_name_override": "User",
+        "ni_table_attributes": {
+          "email": {
+            "display_name_override": "Email",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": true
+          },
+          "first_name": {
+            "display_name_override": "First Name",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": true
+          },
+          "last_name": {
+            "display_name_override": "Last Name",
+            "ni_action_ids": [
+              "index",
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update",
+              "destroy"
+            ],
+            "ni_table_attribute_type": "string",
+            "required": true
+          },
+          "ns_role_assignments": {
+            "dependent": "destroy",
+            "display_name_override": "Role Assignments",
+            "foreign_key": "ns_user_id",
+            "inverse_display_name_override": "User",
+            "inverse_of": "ns_user",
+            "ni_action_ids": [],
+            "ni_table_attribute_type": "has_many",
+            "related_ni_table_id": "ns_role_assignment"
+          },
+          "ns_roles": {
+            "display_name_override": "Roles",
+            "first_ni_table_attribute_id": "ns_role_assignments",
+            "ni_action_ids": [
+              "index",
+              "show"
+            ],
+            "ni_table_attribute_type": "has_many_through",
+            "second_ni_table_attribute_id": "ns_role"
+          },
+          "password": {
+            "display_name_override": "Password",
+            "ni_action_ids": [
+              "show",
+              "new",
+              "create",
+              "edit",
+              "update"
+            ],
+            "ni_table_attribute_type": "password",
+            "virtual_attribute": true
+          }
+        },
+        "validations": [
+          "tbd",
+          "Make it look like rails validations"
+        ]
+      }
+    }
+  },
+  "ni_workspaces": {
+    "digest": "a1b2c3",
+    "entries": {
+      "ns_data": {
+        "display_name_override": "Data",
+        "ni_resources": {}
+      },
+      "nu_public": {
+        "display_name_override": "Public",
+        "ni_resources": {}
+      }
+    }
+  }
+}

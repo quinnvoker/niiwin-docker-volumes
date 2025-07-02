@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+
+echo "Resetting Chinuk CMS data"
+
+# Delete chinuk model data
+echo "Deleting Chinuk model data"
+bundle exec rake chinuk:reset_data
+
+rails_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+echo "Rails root: $rails_root"
+
+echo "Remove generated CMS source files from $rails_root/app/models/niiwin/ni_page_type"
+rm -rf $rails_root/app/models/niiwin/ni_page_type
+
+echo "Remove generated CMS source files from $rails_root/app/models/niiwin/ni_page_block_type"
+rm -rf $rails_root/app/models/niiwin/ni_page_block_type
+
+echo "Remove tmp import directories from $rails_root/tmp/file_import"
+rm -rf $rails_root/tmp/file_import
+
+echo "Empty storage directory from $rails_root/storage/*"
+rm -rf $rails_root/storage/*
+
+echo "Empty template directory"
+rm -rf $rails_root/app/views/ni_cms/templates/*"
+
+echo "Empty block template directory"
+rm -rf $rails_root/app/views/ni_cms/block_templates/*"
+
+echo "DONE"
+exit 0

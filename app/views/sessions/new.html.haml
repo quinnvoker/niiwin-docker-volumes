@@ -1,0 +1,27 @@
+.row
+  .col-6
+    .row
+      .col-10.offset-1.col-lg-8.offset-lg-2.col-xl-6.offset-xl-3
+        .d-flex.flex-column.justify-content-between.min-vh-100
+          %div &nbsp;
+          %div
+            .text-center.mb-5
+              = image_tag("niiwin/niiwin-word-logo.png", class: "img-fluid")
+            = form_for :session, url: session_path do |form|
+              .mb-3
+                = form.label "E-mail", class: "form-label"
+                = form.text_field :email, type: "email", class: "form-control"
+              .mb-3
+                = form.label "Password", class: "form-label"
+                = form.password_field :password, class: "form-control"
+              .mb-3
+                = form.submit "Log In", class: "btn btn-primary"
+              .mb-3
+                .other-links
+                  - if Clearance.configuration.allow_sign_up?
+                    = link_to(t(".sign_up"), sign_up_path)
+                  =# link_to(t(".forgot_password"), new_password_path)
+          .mb-3
+            - if policy([:niiwin, :ni_info, :base]).show_login_shortcuts?
+              = render partial: "niiwin/ni_info/base/login_shortcuts", cache: true, locals: { core_users: @core_users }
+  .col-6.ni-login-page-cover-image

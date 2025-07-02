@@ -1,0 +1,10 @@
+- if flash.present?
+  #flash
+    - flash.each do |key, value|
+      - case key.to_s
+      - when "notice"
+        .alert.alert-info= value
+      - when "alert"
+        .alert.alert-danger= value
+      - else
+        Handle this flash key: #{key.inspect}

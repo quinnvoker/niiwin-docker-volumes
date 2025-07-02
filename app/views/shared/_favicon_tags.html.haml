@@ -1,0 +1,16 @@
+-# Recommended that the user puts their icon into favicon.io, downloads the zip, and then uploads the images in that zip
+-# to the app/assets/images folder. Those images correspond to these favicon helpers. If a developer just adds a
+-# default favicon.ico it works fine too.
+
+-# Regular favicons
+-#= favicon_link_tag "favicon.ico", rel: "icon", type: "image/x-icon"
+-#= favicon_link_tag "favicon-32x32.png", rel: "icon", type: "image/png", sizes: "32x32"
+-#= favicon_link_tag "favicon-16x16.png", rel: "icon", type: "image/png", sizes: "16x16"
+
+-# Apple favicon
+-#= favicon_link_tag "apple-touch-icon.png", rel: "apple-touch-icon", sizes: "180x180"
+
+-# Android favicon
+-# TODO: note - webpack doesn't come with a manifest loader by default. npm install one if you want to include this,
+-# and then go into webpack.config.js to add that customization.
+-#= favicon_link_tag "site.json", rel: "manifest", type: "application/manifest+json"

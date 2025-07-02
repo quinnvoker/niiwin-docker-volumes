@@ -1,0 +1,20 @@
+#
+# IMPORTANT:
+#
+# This file is managed by Niiwin. Do not modify the contents of this file directly. Use Niiwin App Structure instead.
+#
+
+# We want dotenv early on so that other Gem dependencies can refer to ENV vars.
+gem "dotenv-rails", "~> 2.8", require: "dotenv/rails-now"
+
+gem "liquid", "~> 5.4.0"
+gem "pagy", "~> 6.4.3" # To re-implement liquid pagination
+gem "pg_search", "~> 2"
+gem "redcarpet", "~> 3.6.0" # For Lookbook and ActiveData records of type markdown
+gem "uglifier", "~> 4.2.0" # dependency for CMS head_scripts custom liquid tag
+
+group :development, :test do
+  gem "foreman"
+  gem "liquid_debug"
+  gem "pry-remote"
+end

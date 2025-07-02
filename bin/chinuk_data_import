@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+
+# Check if two parameters are provided
+if [ "$#" -ne 2 ]; then
+    echo "Usage: $0 <site_id> <site_url>"
+    exit 1
+fi
+
+# Assign parameters to variables
+site_id="$1"
+site_url="$2"
+
+# Check if parameters are not empty
+if [ -z "$site_id" ] || [ -z "$site_url" ]; then
+    echo "Both site ID and URL must be provided."
+    exit 1
+fi
+
+# Print the provided values
+echo "Site ID: $site_id"
+echo "Site URL: $site_url"
+
+# This script is used to import the Chinuk Production data when importing a chinuk site
+
+echo "Importing Chinuk Production data"
+echo "If you are not running the local ssh tunnel this import will fail..."
+
+# Import the production data
+echo "Importing Resources..."
+bundle exec rake chinuk:resources[$site_id,$site_url]
+echo "Importing Site..."
+bundle exec rake chinuk:site[$site_id,$site_url]
+echo "Importing Webpage Types..."
+bundle exec rake chinuk:webpage_types[$site_id]
+echo "Importing Webpages..."
+bundle exec rake chinuk:webpages[$site_id]
+echo "Importing Block Types..."
+bundle exec rake chinuk:block_types[$site_id]
+echo "Importing Blocks..."
+bundle exec rake chinuk:blocks[$site_id]
+echo "Importing Redirects..."
+bundle exec rake chinuk:redirects[$site_id]
+
+echo "DONE"
+exit 0

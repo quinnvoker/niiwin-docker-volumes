@@ -1,0 +1,35 @@
+-# User's color palette extracted from managed_by_niiwin.json. Putting it in this file so it's all in one place.
+
+-# Note: .json and .rb files can't be imported into scss files without additional node packages/webpack loaders. There
+-# are a few out there but they aren't well-maintained.
+:scss
+  .app-header {
+    background-color: #{Niiwin::NiConfig.get_color_palette[:navbar_background]};
+    border-bottom: 1px solid #{Niiwin::NiConfig.get_color_palette[:navbar_text]};
+    .header-app-name {
+      color: #{Niiwin::NiConfig.get_color_palette[:navbar_text]};
+      &:hover {
+        color: #{Niiwin::NiConfig.get_color_palette[:navbar_text_hover]};
+      }
+    }
+    .navbar-nav .nav-item a {
+      color: #{Niiwin::NiConfig.get_color_palette[:navbar_text]};
+      &:hover {
+        color: #{Niiwin::NiConfig.get_color_palette[:navbar_text_hover]};
+      }
+    }
+  }
+  .app-footer {
+    background-color: #{Niiwin::NiConfig.get_color_palette[:footer_background]};
+    color: #{Niiwin::NiConfig.get_color_palette[:footer_text]};
+    a {
+      color: #{Niiwin::NiConfig.get_color_palette[:footer_text]};
+      &:hover {
+        color: #{Niiwin::NiConfig.get_color_palette[:footer_text_hover]};
+      }
+    }
+  }
+  .card .card-header {
+    background-color: #{Niiwin::NiConfig.get_color_palette[:card_headers]};
+    color: #{Niiwin::NiConfig.get_color_palette[:card_header_text]};
+  }

@@ -1,0 +1,19 @@
+{%- comment -%}
+Default page template.
+{%- endcomment -%}
+
+<!DOCTYPE html>
+<html lang="en" class="{{site_bg}}">
+  <head>
+  </head>
+
+  <body class="{{page.type}} {{button_style}} {{image_style}} {{body_shadow}}" id="page-{{page.id}}">
+    <header class="hd">
+    </header>
+
+    <main>
+      {{ content_for_layout }}
+    </main>
+
+  </body>
+</html>

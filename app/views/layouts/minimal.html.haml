@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+%html(lang="en")
+  %head
+    %meta(charset="utf-8")
+    %meta(name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no")
+    %meta(name="turbo-cache-control" content="no-preview")
+    %title= @browser_window_title || Niiwin::NiConfig.get_app_name
+    = csrf_meta_tags
+    = csp_meta_tag
+    = stylesheet_link_tag "niiwin/application", media: "all", "data-turbo-track": "reload"
+    = javascript_include_tag "application", "data-turbo-track": "reload", defer: true
+    = render partial: "shared/favicon_tags"
+  %body.app-body-flex
+    = render partial: "shared/color_palette_scss"
+    .container-fluid.px-0
+      = render partial: "shared/flash_message"
+      = yield

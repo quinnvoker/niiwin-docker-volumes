@@ -1,0 +1,122 @@
+#
+# IMPORTANT:
+#
+# This file is managed by Niiwin. Do not modify the contents of this file directly. Use Niiwin App Structure instead.
+#
+---
+en:
+  niiwin:
+    ni_tables:
+      ns_cms_site:
+        display_name_override: CMS Site
+        ni_table_attributes:
+          created_at: Created At
+          data: Data
+          legacy_site_url: Legacy Site URL
+          legacy_url: Legacy URL
+          name: Name
+          page_body_format: Page Body Format
+          resources: Resources
+          theme_data_fields: Theme Data Fields
+          time_zone: Time Zone
+      ns_cms_site_resource:
+        display_name_override: CMS Site Resource
+        ni_table_attributes:
+          created_at: Created At
+          description: Description
+          ns_cms_site: CMS Site
+          resource_id: Resource ID
+          title: Title
+          type: Type
+      ns_page:
+        display_name_override: Page
+        ni_table_attributes:
+          created_at: Created At
+          name: Name
+          ns_page_blocks: Page Blocks
+          ns_routes: Routes
+          resources: Resources
+          theme_config: Theme Config
+      ns_page_block:
+        display_name_override: Page Block
+        ni_table_attributes:
+          created_at: Created At
+          data: Data
+          legacy_ni_page_block_type_id: Legacy Page Block Type ID
+          name: Name
+          ni_page_block_type_class: Page Block Type Class
+          ns_page: Page
+          parent_block_id: Parent Block
+          position: Position
+          resources: Resources
+          slug: Slug
+      ns_page_block_resource:
+        display_name_override: Page Block Resource
+        ni_table_attributes:
+          created_at: Created At
+          description: Description
+          ns_page_block: Page Block
+          resource_id: Resource ID
+          title: Title
+          type: Type
+      ns_page_resource:
+        display_name_override: Page Resource
+        ni_table_attributes:
+          created_at: Created At
+          description: Description
+          ns_page: Page
+          resource_id: Resource ID
+          title: Title
+          type: Type
+      ns_permission:
+        display_name_override: Permission
+        ni_table_attributes:
+          ends_at: Ends At
+          ni_resource_id: NiResourceId
+          ni_workspace_id: NiWorkspaceId
+          ns_role: Role
+          starts_at: Starts At
+      ns_role:
+        display_name_override: Role
+        ni_table_attributes:
+          description: Description
+          name: Name
+          ns_permissions: Permissions
+          ns_role_assignments: Role Assignments
+          ns_role_slug: Slug
+          ns_users: Users
+      ns_role_assignment:
+        display_name_override: Role Assignment
+        ni_table_attributes:
+          created_at: Created At
+          ns_role: Role
+          ns_user: User
+      ns_route:
+        display_name_override: PageRoute
+        ni_table_attributes:
+          action: Action
+          created_at: Created At
+          parent_id: Parent ID (for closure_tree)
+          path: Path
+          position: Position
+          redirect_status: Redirect Status
+          redirect_to_ns_route: Redirect to Route
+          redirect_to_url: Redirect to URL
+          redirecting_ns_routes: Redirecting Routes
+          render_ns_page: Render Page
+          root_for_ni_workspace_id: Root for Workspace
+      ns_user:
+        display_name_override: User
+        ni_table_attributes:
+          email: Email
+          first_name: First Name
+          last_name: Last Name
+          ns_role_assignments: Role Assignments
+          ns_roles: Roles
+          password: Password
+    ni_workspaces:
+      ns_data:
+        display_name_override: Data
+      nu_public:
+        display_name_override: Public
+

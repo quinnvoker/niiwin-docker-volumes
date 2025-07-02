@@ -1,0 +1,11 @@
+%footer.mt-auto.ni-footer
+  .container.text-center.pt-3.pb-3
+    %div
+      = succeed " | " do
+        = "&copy; #{Date.today.year}".html_safe
+      - if signed_in?
+        = succeed " | " do
+          = link_to("Niiwin", niiwin.root_path)
+        = link_to("Log Out", main_app.sign_out_path, data: {turbo_method: :delete})
+      - else
+        = link_to("Login", main_app.login_path)

@@ -1,0 +1,38 @@
+-# NOTE on routes in this file: Depending on the current ni_workspace, this will be evaluated in the context of
+-# niiwin, or the main_app. To make sure that all routes are resolved correctly, we prefix every route_helper with
+-# either `niiwin.` or `main_app.`
+
+.container-fluid.text-center.ni-app-name
+  %h6.mt-2
+    = Niiwin::NiConfig.get_app_name
+    %br.d-md-none.d-block
+%nav.navbar.navbar-expand-lg.navbar-dark.ni-navbar.app-header
+  .container
+    = link_to(niiwin.root_path, class: "navbar-brand mb-0 me-4") do
+      = image_tag("niiwin/niiwin-word-white.png", alt: "Niiwin logo")
+    %button.navbar-toggler{aria: { controls: "navbarSupportedContent", expanded: "false", label: "Toggle navigation" },
+                           data: { bs: { target: "#navbarSupportedContent", toggle: "collapse"} },
+                           type: "button"}
+      %span.navbar-toggler-icon
+    #navbarSupportedContent.collapse.navbar-collapse
+      %ul.navbar-nav.me-auto.ms-2
+        %li.nav-item
+          = link_to("Dashboard", niiwin.root_path, class: "nav-link")
+        - @permitted_ni_workspaces[:user].sort_by(&:display_name).each do |ni_workspace|
+          %li.nav-item
+            = link_to(ni_workspace.display_name, ni_workspace.root_ns_route.full_path, class: "nav-link")
+
+      %ul.navbar-nav.ms-auto
+        %li.nav-item.dropdown
+          %a#navbarDropdownSignedIn.nav-link.dropdown-toggle(href="#"
+                                                             role="button"
+                                                             data-bs-toggle="dropdown"
+                                                             aria-haspopup="true"
+                                                             aria-expanded="false")
+            = ns_uic1(:icon, name: "user")
+          .dropdown-menu.dropdown-menu-end(aria-labelledby="navbarDropdownSignedIn")
+            .user-type.small.mx-4.my-2.text-nowrap
+              = "#{niiwin_display_icon(:fas, "heart")} Welcome, #{current_user.display_name}".html_safe
+            %hr
+            =# link_to("Profile", niiwin.ni_info_root_path, class: "dropdown-item")
+            = link_to("Log Out", main_app.sign_out_path, data: {turbo_method: :delete}, class: "dropdown-item")
