@@ -22,25 +22,8 @@ x-app: &default-app
   stop_grace_period: "3s"
   tty: true
   volumes:
-    - "${DOCKER_WEB_VOLUME:-./public:/app/public}"
-
-x-assets: &default-assets
-  build:
-    context: "."
-    dockerfile: "Dockerfile.dev"
-    target: "assets"
-    args:
-      - "UID=${UID:-1000}"
-      - "GID=${GID:-1000}"
-      - "RAILS_ENV=${RAILS_ENV:-development}"
-      - "NODE_ENV=${NODE_ENV:-development}"
-      - "BUNDLE_GEM__FURY__IO=${BUNDLE_GEM__FURY__IO}"
-  profiles: ["assets"]
-  restart: "${DOCKER_RESTART_POLICY:-unless-stopped}"
-  stop_grace_period: "3s"
-  tty: true
-  volumes:
-    - ".:/app"
+    - .:/app:cached
+    - bundle:/usr/local/bundle
 
 services:
   postgres:
@@ -121,9 +104,10 @@ services:
   #   profiles: ["cable"]
 
   js:
-    <<: *default-assets
+    <<: *default-app
     command: bash -c "yarn install && ./node_modules/esbuild/bin/esbuild app/javascript/*.* --outdir=app/assets/builds --bundle --watch --sourcemap"
 
 volumes:
   postgres: {}
   redis: {}
+  bundle: {}
